@@ -1,0 +1,30 @@
+{
+  "gate_passed": true,
+  "points": [
+    {
+      "load_level": "low",
+      "arrival_rate": 0.35,
+      "evidence": "mean latency 110.134, mean p95 310.434, mean max queue 0, mean drops 0, throughput 0.347988."
+    },
+    {
+      "load_level": "medium",
+      "arrival_rate": 14.0,
+      "evidence": "mean latency 113.091, mean p95 314.567, mean max queue 4.05, mean drops 0, throughput 8.923."
+    },
+    {
+      "load_level": "high",
+      "arrival_rate": 21.0,
+      "evidence": "mean latency 140.871, mean p95 359.49, mean max queue 12.5, mean drops 0, throughput 10.7245."
+    },
+    {
+      "load_level": "near_saturation",
+      "arrival_rate": 28.0,
+      "evidence": "mean latency 221.965, mean p95 548.428, mean max queue 20, mean drops 392.9, throughput 10.1875."
+    }
+  ],
+  "rule": "Original 0.35 control; first observed drop onset; last and penultimate drop-free coarse points before onset.",
+  "selection_basis": "random only, all 20 seeds, before any E2 scheduler comparison",
+  "all_rates_repeated_seed1": true,
+  "high_exceeds_e1_max_queue": true,
+  "production_unchanged": true
+}

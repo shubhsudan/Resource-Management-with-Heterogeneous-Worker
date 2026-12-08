@@ -1,0 +1,8 @@
+.build/
+__pycache__/
+# Retain bulky invocation-level evidence locally; scripts reproduce it.
+# Raw/aggregated CSVs, the experiment record and provenance remain reviewable.
+results/*/runs/
+results/*/original_reference/
+results/**/runs/
+results/stage5_analysis/trace_decoding_cache.json

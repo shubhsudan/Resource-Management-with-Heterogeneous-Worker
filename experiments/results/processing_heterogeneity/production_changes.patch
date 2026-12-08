@@ -1,0 +1,176 @@
+diff --git a/src/config/experiment_config.hpp b/src/config/experiment_config.hpp
+index 3bd3752..97247cb 100644
+--- a/src/config/experiment_config.hpp
++++ b/src/config/experiment_config.hpp
+@@ -7,6 +7,7 @@
+ #include <sstream>
+ #include <stdexcept>
+ #include <unordered_map>
++#include <cmath>
+ 
+ #include "common/types.hpp"
+ #include "workload/attack_workload.hpp"  // for AttackConfig
+@@ -104,6 +105,19 @@ struct ExperimentConfig {
+     double hetero_small_cpu_scale = 0.5;
+     double hetero_small_mem_scale = 0.5;
+ 
++    // Independent, absolute normalized processing factors (not core counts).
++    double worker_processing_factor = 1.0;
++    double hetero_small_processing_factor = 1.0;
++
++    void validate_processing_factors() const {
++        if (!std::isfinite(worker_processing_factor) || worker_processing_factor <= 0.0) {
++            throw std::invalid_argument("worker.processing_factor must be finite and > 0");
++        }
++        if (!std::isfinite(hetero_small_processing_factor) || hetero_small_processing_factor <= 0.0) {
++            throw std::invalid_argument("hetero.small_processing_factor must be finite and > 0");
++        }
++    }
++
+     // tracing
+     bool trace_enabled = false;
+     std::string trace_file;
+@@ -345,6 +359,9 @@ inline ExperimentConfig parse_experiment_config(std::istream& in) {
+     cfg.hetero_small_frac     = get_f64("hetero.small_frac",      cfg.hetero_small_frac);
+     cfg.hetero_small_cpu_scale= get_f64("hetero.small_cpu_scale", cfg.hetero_small_cpu_scale);
+     cfg.hetero_small_mem_scale= get_f64("hetero.small_mem_scale", cfg.hetero_small_mem_scale);
++    cfg.worker_processing_factor = get_f64("worker.processing_factor", cfg.worker_processing_factor);
++    cfg.hetero_small_processing_factor = get_f64("hetero.small_processing_factor", cfg.hetero_small_processing_factor);
++    cfg.validate_processing_factors();
+ 
+     cfg.trace_enabled = get_bool("trace.enabled", false);
+     cfg.trace_file    = get_str("trace.file", "");
+diff --git a/src/core/engine.hpp b/src/core/engine.hpp
+index 09c8183..7376cef 100644
+--- a/src/core/engine.hpp
++++ b/src/core/engine.hpp
+@@ -6,6 +6,7 @@
+ #include <vector>
+ #include <queue>
+ #include <algorithm>
++#include <cmath>
+ 
+ #include "common/types.hpp"
+ #include "model/app.hpp"
+@@ -31,7 +32,7 @@ namespace kumo {
+  *  - InvocationExecute:
+  *      * Engine finds/creates a container on that worker.
+  *      * Marks container busy, allocates resources.
+- *      * Schedules InvocationComplete at now + service_time.
++ *      * Schedules InvocationComplete at now + service_time / processing_factor.
+  *  - InvocationComplete:
+  *      * Engine frees resources.
+  *      * Marks container idle and updates last_used.
+@@ -254,6 +255,11 @@ private:
+ 
+         auto& w = platform_.mutable_worker(wid);
+ 
++        // Revalidate because the engine-facing mutable worker API permits edits.
++        if (!std::isfinite(w.processing_factor) || w.processing_factor <= 0.0) {
++            throw std::invalid_argument("worker processing_factor must be finite and > 0");
++        }
++
+         // NEW: capacity check at execute-time (realistic contention)
+         // Do this BEFORE allocating resources or marking containers busy.
+         if (!platform_.can_host(wid, *func)) {
+@@ -283,6 +289,8 @@ private:
+         }
+ 
+         // At this point, we are actually going to execute now.
++        // Experimental normalization only; resource capacity does not set speed.
++        const Duration effective_service_time = inv.service_time() / w.processing_factor;
+ 
+         // Find an idle container for this function; if none, create one.
+         Container* container = nullptr;
+@@ -324,14 +332,17 @@ private:
+                             " inv=", inv.id(),
+                             " func=", inv.function_id(),
+                             " worker=", wid,
++                            " reference_service_time=", inv.service_time(),
++                            " processing_factor=", w.processing_factor,
++                            " effective_service_time=", effective_service_time,
+                             " container_lifetime=", container->lifetime_invocations);
+         }
+ 
+         // record actual execution start time for latency
+         metrics_.on_invocation_execute(inv, wid, current_time_);
+ 
+-        // Schedule completion after service time.
+-        TimePoint completion_time = current_time_ + inv.service_time();
++        // Keep the invocation's reference service time unchanged.
++        TimePoint completion_time = current_time_ + effective_service_time;
+         events_.push(Event::invocation_complete(completion_time,
+                                                 inv.id(),
+                                                 inv.function_id(),
+diff --git a/src/core/experiment_runner.hpp b/src/core/experiment_runner.hpp
+index 90107f9..4ce277b 100644
+--- a/src/core/experiment_runner.hpp
++++ b/src/core/experiment_runner.hpp
+@@ -21,6 +21,7 @@ namespace kumo {
+ class ExperimentRunner {
+ public:
+     static void run(const ExperimentConfig& cfg) {
++        cfg.validate_processing_factors();
+         // record elapsed time
+         bool has_sweep =
+             !cfg.sweep_schedulers.empty() ||
+@@ -219,16 +220,18 @@ public:
+ 
+         for (std::uint32_t i = 0; i < num_workers; ++i) {
+             ResourceConfig cap = base_cap;
++            double processing_factor = cfg.worker_processing_factor;
+ 
+             if (cfg.hetero_enabled && i < num_small) {
+                 // First num_small workers are "small"
++                processing_factor = cfg.hetero_small_processing_factor;
+                 cap.cpu_cores = base_cap.cpu_cores * cfg.hetero_small_cpu_scale;
+                 cap.memory_mb = static_cast<std::uint32_t>(
+                     base_cap.memory_mb * cfg.hetero_small_mem_scale
+                 );
+                 // Storage kept the same for now; easy to add scale if you want
+             }
+-            ps.add_worker(cap);
++            ps.add_worker(cap, processing_factor);
+         }
+ 
+         // Debug print (optional): worker capacities
+diff --git a/src/model/platform_state.hpp b/src/model/platform_state.hpp
+index 5d8c0ca..a3e5e2d 100644
+--- a/src/model/platform_state.hpp
++++ b/src/model/platform_state.hpp
+@@ -4,6 +4,7 @@
+ #include <vector>
+ #include <unordered_map>
+ #include <stdexcept>
++#include <cmath>
+ 
+ #include "common/types.hpp"
+ #include "model/app.hpp"   // for FunctionProfile and ResourceConfig
+@@ -29,6 +30,9 @@ struct WorkerView {
+     std::vector<TenantId>   tenants_present; // tenants currently running here
+ 
+     std::size_t active_invocations = 0;      // total in-flight invocations
++
++    // Normalized experimental processing capability, independent of resources.
++    double processing_factor = 1.0;
+ };
+ 
+ /**
+@@ -51,12 +55,16 @@ public:
+      * Add a new worker with the given capacity and return its WorkerId.
+      * WorkerIds are assigned sequentially starting from 0.
+      */
+-    WorkerId add_worker(const ResourceConfig& capacity) {
++    WorkerId add_worker(const ResourceConfig& capacity, double processing_factor = 1.0) {
++        if (!std::isfinite(processing_factor) || processing_factor <= 0.0) {
++            throw std::invalid_argument("worker processing_factor must be finite and > 0");
++        }
+         WorkerId id = static_cast<WorkerId>(workers_.size());
+         WorkerView w;
+         w.id       = id;
+         w.capacity = capacity;
+         w.used     = ResourceConfig{};
++        w.processing_factor = processing_factor;
+         workers_.push_back(std::move(w));
+         return id;
+     }

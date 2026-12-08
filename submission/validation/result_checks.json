@@ -1,0 +1,22 @@
+[
+  {
+    "phase": "processing_heterogeneity",
+    "rows": 320,
+    "result": "PASS"
+  },
+  {
+    "phase": "constant_capability_heterogeneity/load_characterization",
+    "rows": 160,
+    "result": "PASS"
+  },
+  {
+    "phase": "constant_capability_heterogeneity/smoke",
+    "rows": 4,
+    "result": "PASS"
+  },
+  {
+    "phase": "constant_capability_heterogeneity/e2",
+    "rows": 1280,
+    "result": "PASS"
+  }
+]

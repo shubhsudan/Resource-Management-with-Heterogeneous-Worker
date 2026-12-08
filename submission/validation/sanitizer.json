@@ -1,0 +1,23 @@
+{
+  "test": "test_execution_duration_baseline",
+  "compiler_flags": [
+    "-std=c++17",
+    "-O1",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer"
+  ],
+  "extension": {
+    "build_exit": 0,
+    "run_signal": "SIGABRT",
+    "result": "FAIL",
+    "finding": "heap-use-after-free in Invocation::id() after inv_map_.erase in Engine::handle_invocation_complete"
+  },
+  "upstream_d506d21": {
+    "build_exit": 0,
+    "run_signal": "SIGABRT",
+    "result": "FAIL",
+    "finding": "same heap-use-after-free"
+  },
+  "source_modified": false
+}

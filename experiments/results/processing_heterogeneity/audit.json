@@ -1,0 +1,16 @@
+{
+  "expected_runs": 320,
+  "recorded_runs": 320,
+  "successful_runs": 320,
+  "failed_runs": 0,
+  "standalone_tests_passed": 15,
+  "gzip_evidence_digests_verified": 640,
+  "distinct_workload_hashes": 20,
+  "both_worker_classes_used_runs": 320,
+  "total_completed_invocations": 6400000,
+  "total_dropped_invocations": 0,
+  "maximum_queue_length_observed": 2,
+  "stage3_production_diff_unchanged": true,
+  "raw_csv_sha256": "ae1b954ec0f5f52f7ce993b972f6d2acdcf9494a5bdaaa6adf6d770bfa91cd75",
+  "aggregated_csv_sha256": "a3b0a358fc9d2e57712946b2a5e722a9b90165c8b4d1eef86da3564818f794e0"
+}

@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "h0_matches_stage4a_trace_exactly": true,
+  "both_classes_exercised": true,
+  "paired_inputs_equal": true,
+  "nominal_mean": 1.0
+}

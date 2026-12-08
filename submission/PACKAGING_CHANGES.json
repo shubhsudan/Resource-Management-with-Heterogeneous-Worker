@@ -1,0 +1,8 @@
+{
+  "experiments/run_processing_heterogeneity_sweep.py": {
+    "historical_sha256": "a7590884a072e4b1b83107ae3c1607c4e3a17d40985ec07d579320a1056015b7",
+    "current_sha256": "8cc30c7a55d8ebfee78b6270f475832e80be8faf6f35caeb0cbca410e64a395e",
+    "historical_copy": "experiments/results/constant_capability_heterogeneity/e2/sources/run_processing_heterogeneity_sweep.py",
+    "reason": "Load the byte-verified bundled baseline source instead of git-archiving inherited upstream history. No simulation behavior change."
+  }
+}

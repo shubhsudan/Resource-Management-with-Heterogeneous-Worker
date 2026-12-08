@@ -1,0 +1,9 @@
+load_level,heterogeneity_level,metric,ranking_type,ordering,complete_group,changed_from_H0,changed_from_previous
+high,H0,mean_latency,DESCRIPTIVE,,False,,
+high,H3,mean_latency,DESCRIPTIVE,,False,,
+high,H0,p95_latency,DESCRIPTIVE,,False,,
+high,H3,p95_latency,DESCRIPTIVE,,False,,
+medium,H0,mean_latency,DESCRIPTIVE,,False,,
+medium,H3,mean_latency,DESCRIPTIVE,,False,,
+medium,H0,p95_latency,DESCRIPTIVE,,False,,
+medium,H3,p95_latency,DESCRIPTIVE,,False,,

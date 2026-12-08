@@ -1,0 +1,32 @@
+{
+  "upstream": "https://github.com/weishao-sec/kumo",
+  "revision": "d506d2189bf2e726ef86d273705253bc9bf2c013",
+  "files": {
+    "LICENSE": "6c53f2305c3369868d1ad6aaf8058ad55e8232188f726a60e3dc095bcfa3e51f",
+    "src/common/types.hpp": "9d3b2c61d6776c3d630ce54ded4e3be3a8ad3298bd9fdda02c6f44de6d93eccd",
+    "src/config/experiment_config.hpp": "1d64788e3d039fbe18062b094aa4fd01f6f054b6f6982f6514a8f86c99d6eac0",
+    "src/core/engine.hpp": "d1fcf1e97ed5dff0ee765b826bacce2726d70e1bd2eabfffe6ce82b2a1605a2e",
+    "src/core/event.hpp": "444e642e20455412b2774b9960de362e4777e34f15be7c6c4901c57a4dc45327",
+    "src/core/experiment_runner.hpp": "171100b7a1b1b8916a761c655aa3d35f4f5fc0a696f7dd4afc5902765ba317d7",
+    "src/core/scenario.hpp": "9ce9c4695e2498db42e86b198bec43862ea0e0aba338d1fb45264ba9e92a4e39",
+    "src/core/trace_logger.hpp": "8d53f1c8386677f730a1b853b593c63754f6a6934d1eaef6e3018aad2eeb321c",
+    "src/main.cpp": "4558d61d2cf9a64dc0bf5cd947daceb319bc53f031b8fbca00eef5fe500cc489",
+    "src/main_experiment.cpp": "c1e106f2c2265bdbe7bb64afe12a874c9237585b9a5cba88611d31ab6226298b",
+    "src/metrics/metrics.hpp": "99c52919e41c474a83b4a4851e7bd8f7ff550a3a539c3ec27d7838028381a208",
+    "src/model/app.hpp": "0264ae3ff1f6c25f6a63fcc9ce424454311719da1ef144a16fc6c47c43e91090",
+    "src/model/container.hpp": "fe92468f1bc60202a2e47c578d7ebe2af2092bf7078477161988ea7274598b1f",
+    "src/model/platform_state.hpp": "abc2b3dc24abe665d0518a30561508994a4444ae7989d672cb2d05be15248c51",
+    "src/scheduler/helper_scheduler.hpp": "0059d8c8a6f9cd7d21482cffa3a792caadf3ebbf1209ca6a42c1ff3c5edf9d7f",
+    "src/scheduler/openwhisk_scheduler.hpp": "fba1d194d59669145f57bfbb38a38a5bfea1d140067aad1e9032e6c3c9c384b6",
+    "src/scheduler/openwhisk_warm_scheduler.hpp": "6ce407f53905c422c2c611787f313106b888dbb4690d2f4daa3904f4f6e6e916",
+    "src/scheduler/pasch_scheduler.hpp": "87977ad1634fcb2a8cf0da91001e60d3a7128f57489f70e06893f2338a0a409a",
+    "src/scheduler/random_scheduler.hpp": "c5485c78f015256e0fddca6868f7b4aa94c7206e64e58e6d3f283e6df16e3103",
+    "src/scheduler/registry.hpp": "e7303a280c93c7dfa957677da56c3b5626ccea6278bf35676fb60332bcf8609c",
+    "src/scheduler/scheduler.hpp": "aedd88be75a604f8961c488806648c159a940848d5a9fe610551f9d7cfe928e3",
+    "src/scheduler/spread_scheduler.hpp": "473a6bdc508a1c1d8562aa4a6342dda192e37dd5f51714468b1ca38f4d66bc87",
+    "src/workload/attack_workload.hpp": "098fe9c2f88eb77b088595dc35859dd0e35bc94e7d1b94b5b850ba1dbdf8d9d0",
+    "src/workload/burst_workload.hpp": "335010698b7ec4b592093087cf0412b36db510e5bb1502b12016d0bfbb25e451",
+    "src/workload/poisson_workload.hpp": "44cbd72bf657d4414e9c832d202d022421535e538e0ae6764198c202b503e958",
+    "src/workload/workload.hpp": "26875d5ed714ac017c29acc58f673d6399df03c3a85d15ca77a39f70efbd80e8"
+  }
+}

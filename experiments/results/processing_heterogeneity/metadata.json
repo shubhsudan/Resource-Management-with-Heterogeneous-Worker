@@ -1,0 +1,45 @@
+{
+  "base_revision": "d506d2189bf2e726ef86d273705253bc9bf2c013",
+  "head": "d506d2189bf2e726ef86d273705253bc9bf2c013",
+  "schedulers": [
+    "random",
+    "spread",
+    "helper",
+    "openwhisk"
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "levels": {
+    "H0": 1.0,
+    "H1": 0.9,
+    "H2": 0.75,
+    "H3": 0.5
+  },
+  "command": [
+    "bash",
+    "experiments/run_processing_heterogeneity_sweep.sh"
+  ],
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "python": "3.14.6 (v3.14.6:c63aec69bd5, Jun 10 2026, 08:07:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "jobs": 4
+}

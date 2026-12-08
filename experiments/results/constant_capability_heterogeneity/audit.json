@@ -1,0 +1,22 @@
+{
+  "stage4a_successful_runs": 160,
+  "stage4a_failed_runs": 0,
+  "stage4a_seed1_repeat_checks": 8,
+  "e2_expected_runs": 1280,
+  "e2_successful_runs": 1280,
+  "e2_failed_runs": 0,
+  "e2_distinct_paired_workloads": 80,
+  "complete_aggregate_groups": 64,
+  "complete_paired_difference_groups": 48,
+  "descriptive_ranking_rows": 32,
+  "both_worker_classes_exercised_runs": 1280,
+  "homogeneous_matrix_trace_repeats_matching_4a": 80,
+  "preserved_e1_files_verified": 1333,
+  "production_diff_unchanged": true,
+  "e2_gzip_evidence_digests_verified": 2560,
+  "completed_invocations": 25452135,
+  "dropped_invocations": 147865,
+  "all_standalone_regressions_passed": 15,
+  "raw_sha256": "6c1607c2234f5458170a2d4d2910214c03aca2b80e5db75891ad30615a3437c6",
+  "aggregates_sha256": "4cbb4c4c37028b7d3220ce0e8e2a8af8a4b5c57fb70f98f49f0668bdbd893efc"
+}
